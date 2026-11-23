@@ -19,7 +19,7 @@ A person browsing the website without being authenticated. Can view public pages
 The authenticated cryptographic entity — *who you are* after logging in. Defined in the master CONTEXT.md; repeated here because the website is the primary consumer.
 
 - _Avoid:_ "user", "authenticated user"
-- _Relationships:_ A **Principal** may act as one or more **Identities** (future). Currently, a **Principal** is effectively self-contained — the **Identity** service does not yet exist.
+- _Relationships:_ A **Principal** may act as one or more **Identities** (many-to-many planned for the future). Currently a **Principal** is linked to exactly one **Identity** — created automatically during registration by the **Auth** service.
 
 ---
 
@@ -119,4 +119,4 @@ The mechanism that intercepts navigation to protected pages for **Anonymous** vi
 
 ## Flagged Ambiguities
 
-- **/user/profile is a placeholder:** The page exists to verify auth flows end-to-end. It will become the **Identity** view once the **Identity** service is built. → See [TODO.md](../TODO.md#16-website--build-userprofile-into-identity-view).
+- **Identity view replaced `/user/profile` (resolved):** The `/identity/{id}` pages now serve the **Identity** view, backed by the **Identity** service. → See [TODO.md](../TODO.md#16-website--build-userprofile-into-identity-view) (marked done).
