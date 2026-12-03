@@ -3,7 +3,7 @@ import type { AuthResult, DecodedIdToken, LoginResponse, RegisterResponse, Verif
 
 declare global {
   interface Window {
-    /** Namespaced HMR-safe markers; never a reactive signal. */
+    /** Namespaced HMR-safe markers (not reactive). */
     __fth__?: {
       idTokenStorageSync?: boolean
       setIdTokenFromStorage?: (value: string | null) => void
@@ -14,8 +14,7 @@ declare global {
 const idToken = ref<string | null>(null)
 const tokenRefreshLoading = ref(false)
 
-// Pure decoder, hoisted to module scope so the module-level `emailVerified`
-// computed (and every existing caller) shares one implementation.
+// Hoisted: shared by the emailVerified computed and all callers.
 function decodeToken(token: string): DecodedIdToken | null {
   try {
     return jwtDecode<DecodedIdToken>(token)
@@ -24,15 +23,12 @@ function decodeToken(token: string): DecodedIdToken | null {
   }
 }
 
-// Eager client-only hydration. Reading localStorage here (rather than lazily
-// inside getIdToken) keeps the computed getter pure — it never mutates a
-// reactive dependency while being evaluated.
+// Eager client-only hydrate: keeps the computed getter pure.
 if (import.meta.client) {
   idToken.value = localStorage.getItem('id_token')
 }
 
-// Single reactive source of truth for verification state; cannot drift from
-// idToken because idToken is the only writer.
+// Derived from idToken — its only writer.
 const emailVerified = computed<boolean>(() => {
   const token = idToken.value
   if (!token) return false
@@ -40,22 +36,17 @@ const emailVerified = computed<boolean>(() => {
   return decoded?.email_verified === true
 })
 
-// Cross-tab sync. The `storage` event fires only in OTHER tabs, so the writing
-// tab never double-handles. The window marker prevents double registration
-// across HMR re-evaluations, and the listener delegates to the freshest setter
-// so an HMR-replaced ref can never be orphaned (stale closure).
+// Cross-tab sync: `storage` fires only in OTHER tabs; marker blocks HMR double-registration.
 if (import.meta.client) {
   const ns = (window.__fth__ = window.__fth__ || {})
   ns.setIdTokenFromStorage = (value) => {
-    // Never writes localStorage — only reacts to another tab's write.
-    // An empty string is normalised to null so the ref stays "string | null".
+    // React only, never write; normalise '' → null.
     idToken.value = value || null
   }
   if (!ns.idTokenStorageSync) {
     ns.idTokenStorageSync = true
     window.addEventListener('storage', (event) => {
-      // Scoped to the token key AND localStorage — sessionStorage writes fire
-      // storage events too and must not hijack the in-memory token.
+      // Key + storageArea scoped (sessionStorage also fires this event).
       if (event.key === 'id_token' && event.storageArea === localStorage) {
         window.__fth__?.setIdTokenFromStorage?.(event.newValue)
       }
@@ -138,10 +129,7 @@ export function useAuthController() {
     return decoded.acting_identity || null
   }
 
-  /**
-   * Reads the current token's top-level `entitlements` claim.
-   * Absent or non-array claim == [] (fail closed), per the Auth JWT contract.
-   */
+  /** Top-level `entitlements` claim; absent/non-array == [] (fail closed). */
   function getEntitlements(): string[] {
     const token = getIdToken()
     if (!token) return []
@@ -152,15 +140,11 @@ export function useAuthController() {
     const entitlements = decoded.entitlements
     if (!Array.isArray(entitlements)) return []
 
-    // The claim is contractually string[]; drop anything else defensively.
+    // claim is contractually string[]; drop anything else
     return entitlements.filter((entitlement): entitlement is string => typeof entitlement === 'string')
   }
 
-  /**
-   * Single source of truth for "may this Principal use the Storage UI".
-   * UX only — the Storage service's 403 remains the authoritative gate.
-   * Exact, case-sensitive match on the literal "storage".
-   */
+  /** UX gate for the Storage UI (service 403 is authoritative). */
   function canUseStorage(): boolean {
     return getEntitlements().includes('storage')
   }
@@ -205,8 +189,7 @@ export function useAuthController() {
   }
 
   async function logout() {
-    // Capture the token BEFORE clearing local state so the Auth service can
-    // revoke refresh tokens (best-effort — no token yields no header).
+    // capture before clearing so the Auth service can revoke (best-effort)
     const token = getIdToken()
     clearIdToken()
     await api.logout(token)

@@ -21,12 +21,9 @@ export function useStorageAPI() {
         ...options,
       })
 
-      // Storage's 403 is the authoritative FORBIDDEN gate — surface it as a
-      // distinct "no access" result (keyed on HTTP status, never the body).
+      // 403 = authoritative FORBIDDEN gate → distinct "no access" result (status, not body)
       if (response.status === 403) {
-        // No token, no headers, no body: enough to tell a genuine
-        // no-entitlement call apart from a Storage-side fault.
-        console.warn('[storage] 403 FORBIDDEN — surfacing as no access')
+        console.warn('[storage] 403 FORBIDDEN')
         return { success: false, error: STORAGE_NO_ACCESS_MESSAGE, forbidden: true }
       }
 

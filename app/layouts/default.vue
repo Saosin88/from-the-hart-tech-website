@@ -86,9 +86,7 @@
   const isClientReady = ref(false)
   const authController = useAuthController()
 
-  // Derived from the reactive token so cross-tab logins/logouts update the
-  // header buttons, but gated behind the client-ready flag so prerendered
-  // markup and the first client render agree (no hydration mismatch).
+  // Reactive header buttons, gated on client-ready to avoid a hydration mismatch.
   const isAuthenticated = computed(() => isClientReady.value && authController.hasIdToken())
 
   onMounted(() => {
@@ -109,9 +107,7 @@
     isMenuOpen.value = false
   }
 
-  // Client-ready flag keeps SSR and initial hydration markup identical: it is
-  // false for both renders and flips only post-hydration, when canUseStorage()
-  // (localStorage-backed) can be truthfully evaluated without a mismatch.
+  // Client-ready flag: SSR + first render agree; flips post-hydration.
   const navItems: NavigationMenuItem[] = [
     {
       label: 'Home',
