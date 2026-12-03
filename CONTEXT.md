@@ -58,7 +58,7 @@ An enterprise project from Sheldon's professional history, displayed as static c
 
 ### Storage
 
-The file browser showing all files the current **Principal** has access to — both owned and files shared by other **Principal**s. Currently scoped by Principal ID; will migrate to Identity ID when the **Identity** service is built.
+The file browser showing all files the current **Identity** has access to. URLs are owner-scoped: `/storage/{owner_id}/{path}` where `owner_id` is the acting Identity ID (UUID), not a Principal UID.
 
 - _Relationships:_ Lists **Storage Item**s. Protected by the **Route Guard**.
 

@@ -18,12 +18,12 @@
       return
     }
 
-    const principalID = authController.getPrincipalID()
+    const actingId = authController.getActingIdentity()
 
-    if (!principalID) {
+    if (!actingId) {
       navigateTo('/auth/login')
     } else {
-      navigateTo(`/storage/${principalID}/`)
+      navigateTo(`/storage/${actingId}/`)
     }
   })
 </script>

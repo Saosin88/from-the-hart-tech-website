@@ -109,16 +109,6 @@ export function useAuthController() {
     return decoded.email || null
   }
 
-  function getPrincipalID(): string | null {
-    const token = getIdToken()
-    if (!token) return null
-
-    const decoded = decodeToken(token)
-    if (!decoded) return null
-
-    return decoded.user_id || null
-  }
-
   function getActingIdentity(): string | null {
     const token = getIdToken()
     if (!token) return null
@@ -207,7 +197,6 @@ export function useAuthController() {
     isIdTokenValid,
     isEmailVerified,
     getPrincipalEmail,
-    getPrincipalID,
     getActingIdentity,
     getEntitlements,
     canUseStorage,

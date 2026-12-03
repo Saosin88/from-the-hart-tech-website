@@ -43,7 +43,7 @@
   const authController = useAuthController()
   const storageController = useStorageController()
 
-  const principalID = ref<string>('')
+  const actingId = ref<string>('')
   const noAccess = ref(false)
   const items = ref<StorageItem[]>([])
   const nextCursor = ref<string | null>(null)
@@ -115,10 +115,10 @@
     const path = cleanSubPath ? `${cleanSubPath}/${item.name}` : item.name
 
     if (item.is_folder) {
-      navigateTo(`/storage/${principalID.value}/${path}/`)
+      navigateTo(`/storage/${actingId.value}/${path}/`)
     } else {
       scrollPosition.value = window.scrollY
-      currentFilePath.value = `storage/${principalID.value}/${path}`
+      currentFilePath.value = `storage/${actingId.value}/${path}`
       showFileViewer.value = true
     }
   }
@@ -142,17 +142,17 @@
       return
     }
 
-    const principalId = authController.getPrincipalID()
-    if (!principalId) {
+    const actingIdentity = authController.getActingIdentity()
+    if (!actingIdentity) {
       navigateTo('/auth/login')
       return
     }
 
-    principalID.value = principalId
+    actingId.value = actingIdentity
 
     const pathArray = route.params.path as string[]
-    if (pathArray && pathArray.length > 0 && pathArray[0] !== principalId) {
-      navigateTo(`/storage/${principalId}/`)
+    if (pathArray && pathArray.length > 0 && pathArray[0] !== actingIdentity) {
+      navigateTo(`/storage/${actingIdentity}/`)
       return
     }
 
