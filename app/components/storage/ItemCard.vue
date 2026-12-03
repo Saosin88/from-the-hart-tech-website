@@ -24,14 +24,7 @@
 </template>
 
 <script setup lang="ts">
-  interface StorageItem {
-    resource_id: string
-    name: string
-    is_folder: boolean
-    created_date: string
-    size_bytes?: number
-    media_type?: string
-  }
+  import type { StorageItem } from '~/app/types/storage'
 
   interface Props {
     item: StorageItem

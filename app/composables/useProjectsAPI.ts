@@ -1,4 +1,4 @@
-import type { Repository, HealthCheckResponse, ProjectsResult } from '~/app/types/projects'
+import type { Repository, ProjectsHealthCheckResponse, ProjectsResult } from '~/app/types/projects'
 
 export function useProjectsAPI() {
   const config = useRuntimeConfig()
@@ -33,8 +33,8 @@ export function useProjectsAPI() {
     }
   }
 
-  async function healthCheck(): Promise<ProjectsResult<HealthCheckResponse>> {
-    return fetchAPI<HealthCheckResponse>('projects/health')
+  async function healthCheck(): Promise<ProjectsResult<ProjectsHealthCheckResponse>> {
+    return fetchAPI<ProjectsHealthCheckResponse>('projects/health')
   }
 
   async function getRepositories(): Promise<ProjectsResult<Repository[]>> {

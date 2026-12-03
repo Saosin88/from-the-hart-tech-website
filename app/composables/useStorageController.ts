@@ -1,4 +1,5 @@
-import type { StorageListResponse, FileMetadata, StorageAccessResponse, Result } from '~/app/types/storage'
+import type { Result } from '~/app/types/common'
+import type { StorageListResponse, FileMetadata, StorageAccessResponse } from '~/app/types/storage'
 
 const STORAGE_TOKEN_KEY = 'from_the_hart_storage_access_expires_at'
 const TOKEN_BUFFER_SECONDS = 300
@@ -39,7 +40,7 @@ export function useStorageController() {
     if (!areStorageTokensValid()) {
       const accessResult = await getStorageAccess()
       if (!accessResult.success) {
-        return { success: false, error: accessResult.error }
+        return { success: false, error: accessResult.error, forbidden: accessResult.forbidden }
       }
     }
 

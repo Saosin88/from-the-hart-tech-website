@@ -15,10 +15,10 @@
 </template>
 
 <script setup lang="ts">
+  useHead({ meta: [{ name: 'keywords', content: 'personal projects, GitHub repositories, open source, Vue.js, Nuxt, AWS, Java, TypeScript, solutions architecture' }] })
   useSeoMeta({
     title: 'Personal Projects - From The Hart Tech',
     description: 'Explore my collection of personal software development projects, including GitHub repositories, web applications, and technical experiments.',
-    keywords: 'personal projects, GitHub repositories, open source, Vue.js, Nuxt, AWS, Java, TypeScript, solutions architecture',
     author: 'Sheldon Hart',
 
     ogTitle: 'Personal Coding Projects | Sheldon Hart',

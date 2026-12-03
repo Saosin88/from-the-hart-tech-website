@@ -124,8 +124,12 @@ export function useAuthAPI() {
     })
   }
 
-  async function logout(): Promise<AuthResult<LogoutResponse>> {
-    return fetchAPI<LogoutResponse>('auth/logout')
+  async function logout(idToken?: string | null): Promise<AuthResult<LogoutResponse>> {
+    return fetchAPI<LogoutResponse>('auth/logout', {
+      headers: {
+        ...(idToken && { Authorization: `Bearer ${idToken}` }),
+      },
+    })
   }
 
   return {

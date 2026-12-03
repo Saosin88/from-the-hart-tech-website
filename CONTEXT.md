@@ -74,16 +74,30 @@ The display surface for a single file's metadata and download access.
 
 - _Relationships:_ Displays one file at a time. Requires valid storage access before loading.
 
+### No-access state
+
+The "You don't have access to storage" UI rendered by the **Storage** pages when the current **Principal** lacks the `"storage"` **Entitlement**, or when a storage call returns 403.
+
+- _Avoid:_ "403 page", "forbidden state"
+- _Relationships:_ Rendered by `StorageNoAccess`. Triggered when `canUseStorage()` is false or `useStorageAPI` returns `forbidden: true`. UX only.
+
 ---
 
 ## Authentication
 
 ### ID Token
 
-A short-lived OpenID Connect JWT issued after login or registration. Decoded client-side to extract identity claims. Sent with API requests through the **API Gateway** — effectively serving the access token role in this architecture.
+A short-lived OpenID Connect JWT issued after login or registration. Decoded client-side to extract identity claims. Sent with API requests through the **API Gateway** — effectively serving the access token role in this architecture. Persisted in `localStorage['id_token']` plus an in-memory `ref` in `useAuthController`; cross-tab changes sync via the window `storage` event (the browser's Web Storage API — unrelated to the **Storage** domain), assuming one **Principal** per origin. Carries the `entitlements` claim that drives **Storage** visibility.
 
 - _Avoid:_ "access token" (this is an OpenID Connect ID Token, even though it's used to access resources)
 - _Relationships:_ Issued by the **Auth Service**. Validated by the **Route Guard** before granting access to protected pages. Renewed silently by the **Refresh Token**.
+
+### Entitlement
+
+A **Principal**-level capability string (e.g. `"storage"`) carried as the top-level `entitlements: string[]` JWT claim; absent claim == empty. Grants UI access only — the backend services remain the authoritative gate.
+
+- _Avoid:_ "permission", "role" (role-based access is a separate, deferred concept)
+- _Relationships:_ Read client-side via `getEntitlements()`. `canUseStorage()` is the single source of truth for **Storage** UI gating.
 
 ### Refresh Token
 
@@ -110,7 +124,7 @@ A challenge token that prevents bot automation of authentication endpoints.
 
 ### Route Guard
 
-The mechanism that intercepts navigation to protected pages for **Anonymous** visitors. Redirects to login with the original path as a redirect parameter. Also handles **ID Token** validation, silent renewal via **Refresh Token**, and email verification checks.
+The mechanism that intercepts navigation to protected pages for **Anonymous** visitors. Redirects to login with the original path as a redirect parameter. Also handles **ID Token** validation, silent renewal via **Refresh Token**, and email verification checks. Authentication-only by design: it contains no entitlement logic — **Storage** access gating is a page-level concern (`canUseStorage()`).
 
 - _Avoid:_ "auth middleware" (implementation detail)
 - _Relationships:_ Protects pages that require a **Principal**.

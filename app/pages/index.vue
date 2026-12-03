@@ -29,10 +29,10 @@
 </template>
 
 <script setup lang="ts">
+  useHead({ meta: [{ name: 'keywords', content: 'solutions architect, software development, Java, AWS, microservices, enterprise architecture' }] })
   useSeoMeta({
     title: 'From The Hart Tech',
     description: 'Solutions architect and developer sharing insights on architecture, design and development',
-    keywords: 'solutions architect, software development, Java, AWS, microservices, enterprise architecture',
 
     ogTitle: 'From The Hart Tech - Solutions Architecture & Development',
     ogDescription: 'Solutions architect and developer exploring enterprise architecture, cloud solutions, and modern development practices',

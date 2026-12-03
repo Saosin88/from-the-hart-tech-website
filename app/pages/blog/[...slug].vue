@@ -98,10 +98,10 @@
     })
   })
 
+  useHead({ meta: post?.keywords ? [{ name: 'keywords', content: post.keywords }] : [] })
   useSeoMeta({
     title: post?.title,
     description: post?.description,
-    keywords: post?.keywords,
     robots: post?.robots,
     author: post?.author,
     ogTitle: post?.ogTitle,

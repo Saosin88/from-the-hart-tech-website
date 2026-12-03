@@ -1,9 +1,9 @@
-import type { Repository, HealthCheckResponse, ProjectsResult } from '~/app/types/projects'
+import type { Repository, ProjectsHealthCheckResponse, ProjectsResult } from '~/app/types/projects'
 
 export function useProjectsController() {
   const api = useProjectsAPI()
 
-  async function healthCheck(): Promise<ProjectsResult<HealthCheckResponse>> {
+  async function healthCheck(): Promise<ProjectsResult<ProjectsHealthCheckResponse>> {
     return api.healthCheck()
   }
 

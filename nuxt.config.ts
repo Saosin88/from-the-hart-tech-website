@@ -2,6 +2,10 @@ export default defineNuxtConfig({
   site: {
     url: 'https://www.fromthehart.tech',
     name: 'My frontend sandbox to play with tech',
+    // robots v7 derives indexing from site.indexable (fallback: env === 'production').
+    // Explicitly production-only: dev deploys stay unindexed (as before the upgrade),
+    // prod deploys keep Allow + full sitemap (restoring pre-upgrade behavior).
+    indexable: process.env.NUXT_SITE_ENV === 'production',
     env: process.env.NUXT_SITE_ENV || 'dev',
   },
 

@@ -38,6 +38,18 @@
   const showSuccess = ref(false)
   const resendError = ref<{ title: string; message: string } | null>(null)
 
+  const authController = useAuthController()
+
+  // Leave the gate as soon as the token says verified — including when another
+  // tab verified the email (the storage listener updates the reactive token).
+  watch(
+    authController.emailVerified,
+    verified => {
+      if (verified) navigateTo('/', { replace: true })
+    },
+    { immediate: true },
+  )
+
   const { resendVerificationEmail } = useAuthAPI()
 
   async function handleResend() {
@@ -45,7 +57,7 @@
     showSuccess.value = false
     resendError.value = null
     try {
-      const idToken = useAuthController().getIdToken() || ''
+      const idToken = authController.getIdToken() || ''
       const result = await resendVerificationEmail(idToken)
       if (result.success) {
         showSuccess.value = true

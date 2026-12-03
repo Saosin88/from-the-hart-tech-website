@@ -10,7 +10,7 @@ export interface Repository {
   updated_at: string
 }
 
-export interface HealthCheckResponse {
+export interface ProjectsHealthCheckResponse {
   status: string
 }
 

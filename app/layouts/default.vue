@@ -80,26 +80,23 @@
 </template>
 
 <script setup lang="ts">
+  import type { NavigationMenuItem } from '@nuxt/ui'
+
   const isMenuOpen = ref(false)
+  const isClientReady = ref(false)
   const authController = useAuthController()
-  const isAuthenticated = ref(false)
+
+  // Derived from the reactive token so cross-tab logins/logouts update the
+  // header buttons, but gated behind the client-ready flag so prerendered
+  // markup and the first client render agree (no hydration mismatch).
+  const isAuthenticated = computed(() => isClientReady.value && authController.hasIdToken())
 
   onMounted(() => {
-    updateAuthStatus()
+    isClientReady.value = true
   })
-
-  const route = useRoute()
-  watch(() => route.path, updateAuthStatus)
-
-  function updateAuthStatus() {
-    if (import.meta.client) {
-      isAuthenticated.value = authController.hasIdToken()
-    }
-  }
 
   function handleLogout() {
     authController.logout()
-    isAuthenticated.value = false
     closeMenu()
     navigateTo('/')
   }
@@ -112,46 +109,53 @@
     isMenuOpen.value = false
   }
 
-  const items = ref([
-    [
-      {
-        label: 'Home',
-        icon: 'lucide:home',
-        to: '/',
-        onSelect: closeMenu,
-      },
-      {
-        label: 'About',
-        icon: 'lucide:person-standing',
-        to: '/about',
-        onSelect: closeMenu,
-      },
-      {
-        label: 'Blog',
-        icon: 'lucide:book-open',
-        to: '/blog',
-        onSelect: closeMenu,
-      },
-      {
-        label: 'Projects',
-        icon: 'lucide:codepen',
-        to: '/projects',
-        onSelect: closeMenu,
-      },
-      {
-        label: 'Profile',
-        icon: 'lucide:user',
-        to: '/identity',
-        onSelect: closeMenu,
-      },
-      {
-        label: 'Storage',
-        icon: 'lucide:hard-drive',
-        to: '/storage',
-        onSelect: closeMenu,
-      },
-    ],
-  ])
+  // Client-ready flag keeps SSR and initial hydration markup identical: it is
+  // false for both renders and flips only post-hydration, when canUseStorage()
+  // (localStorage-backed) can be truthfully evaluated without a mismatch.
+  const navItems: NavigationMenuItem[] = [
+    {
+      label: 'Home',
+      icon: 'lucide:home',
+      to: '/',
+      onSelect: closeMenu,
+    },
+    {
+      label: 'About',
+      icon: 'lucide:person-standing',
+      to: '/about',
+      onSelect: closeMenu,
+    },
+    {
+      label: 'Blog',
+      icon: 'lucide:book-open',
+      to: '/blog',
+      onSelect: closeMenu,
+    },
+    {
+      label: 'Projects',
+      icon: 'lucide:codepen',
+      to: '/projects',
+      onSelect: closeMenu,
+    },
+    {
+      label: 'Profile',
+      icon: 'lucide:user',
+      to: '/identity',
+      onSelect: closeMenu,
+    },
+  ]
+
+  const storageItem: NavigationMenuItem = {
+    label: 'Storage',
+    icon: 'lucide:hard-drive',
+    to: '/storage',
+    onSelect: closeMenu,
+  }
+
+  const items = computed<NavigationMenuItem[][]>(() => {
+    const showStorage = isClientReady.value && authController.canUseStorage()
+    return [showStorage ? [...navItems, storageItem] : navItems]
+  })
 </script>
 
 <style scoped>

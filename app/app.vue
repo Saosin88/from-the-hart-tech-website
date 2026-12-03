@@ -27,10 +27,10 @@
     ],
   })
 
+  useHead({ meta: [{ name: 'keywords', content: 'Sheldon Hart, From The Hart, blog, technology, architecture, development, sandbox' }] })
   useSeoMeta({
     title: 'From The Hart Tech',
     description: 'A website to play with technologies and share my experiences.',
-    keywords: 'Sheldon Hart, From The Hart, blog, technology, architecture, development, sandbox',
     author: 'Sheldon Hart',
 
     ogTitle: 'From The Hart',
