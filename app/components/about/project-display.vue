@@ -9,16 +9,16 @@
             <span v-if="project.iconLabel" class="text-xs font-medium px-2 py-0.5 bg-neutral-100 dark:bg-neutral-700 text-neutral-700 dark:text-neutral-200 rounded self-center">
               {{ project.iconLabel }}
             </span>
-            <div class="w-12 h-12 flex-shrink-0 flex items-center justify-center bg-neutral dark:bg-neutral-800 rounded-md">
+            <div class="w-12 h-12 shrink-0 flex items-center justify-center bg-neutral dark:bg-neutral-800 rounded-md">
               <UIcon :name="project.icon" class="text-2xl text-primary-500" />
             </div>
           </div>
         </div>
 
-        <p class="text-neutral-700 dark:text-neutral-300 mb-5 text-base flex-grow">{{ project.description }}</p>
+        <p class="text-neutral-700 dark:text-neutral-300 mb-5 text-base grow">{{ project.description }}</p>
 
         <div v-if="project.technologies && project.technologies.length" class="mt-auto">
-          <div class="flex flex-wrap gap-2">
+          <div class="wrap flex gap-2">
             <span
               v-for="tech in project.technologies"
               :key="tech"

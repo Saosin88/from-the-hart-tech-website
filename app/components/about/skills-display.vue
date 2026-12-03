@@ -10,7 +10,7 @@
           <h3 class="font-semibold text-lg text-neutral-900 dark:text-neutral-100">{{ category.name }}</h3>
         </div>
 
-        <div class="flex flex-wrap gap-2">
+        <div class="wrap flex gap-2">
           <div v-for="(skill, skillIndex) in category.skills" :key="skillIndex" class="bg-neutral-100 dark:bg-neutral-800 px-3 py-1.5 rounded-full flex items-center gap-1.5">
             <UIcon :name="skill.icon" class="text-base" />
 

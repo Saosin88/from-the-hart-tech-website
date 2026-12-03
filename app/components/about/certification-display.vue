@@ -18,7 +18,7 @@
             </h3>
           </div>
 
-          <div class="flex-grow"></div>
+          <div class="grow"></div>
 
           <div class="h-6 text-xs text-neutral-500 dark:text-neutral-400 mb-3 text-center overflow-hidden"><span class="font-medium">Institution:</span> {{ cert.institution }}</div>
 

@@ -17,7 +17,7 @@
         <header class="mb-8">
           <h1 class="text-4xl sm:text-5xl font-bold mb-4">{{ post.title }}</h1>
 
-          <div class="flex flex-wrap items-center gap-4 text-sm text-neutral-600 dark:text-neutral-400">
+          <div class="wrap flex items-center gap-4 text-sm text-neutral-600 dark:text-neutral-400">
             <time v-if="post.formattedDate" :datetime="post.formattedDate">{{ post.formattedDate }}</time>
 
             <div v-if="post.author" class="flex items-center">

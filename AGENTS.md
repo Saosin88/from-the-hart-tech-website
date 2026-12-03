@@ -84,6 +84,7 @@ image: "/assets/blog/image.jpg"
 - API calls go through `useAuthAPI()`, `useProjectsAPI()`, etc. composables
 - **Client-only auth state:** the ID token lives in `localStorage['id_token']` plus a module-scope `ref` in `useAuthController`, synced across tabs via a window `storage` listener (the browser's Web Storage API — unrelated to the Storage domain). Templates MUST NOT evaluate token-derived state directly (`hasIdToken()`, `canUseStorage()`) — gate it behind a `ref` flipped in `onMounted` (the `isClientReady` pattern in `layouts/default.vue`). Conditions that are false at prerender but true at hydration produce hydration-mismatch warnings on the prerendered routes.
 - **`~/app/...` imports must be type-only.** Value imports through `~/app/...` break the build: root `tsconfig.json` maps `~` to the project root while the Nuxt build maps `~` to `app/`. Use relative imports or Nuxt auto-imports (`composables/`, `utils/`) for values.
+- **Cypress specs are typechecked separately.** The root tsconfig only includes `app/**`, so `tsc`/`vue-tsc` never see `cypress/e2e/**`; `cypress/tsconfig.json` (extends root, `types: ["node", "cypress"]`) covers the specs and `cypress.config.ts`. Run `npx tsc --noEmit -p cypress/tsconfig.json` in verification. Editors pick the nearest tsconfig, so without that file the `cy` global errors out.
 
 ## Known Debt
 

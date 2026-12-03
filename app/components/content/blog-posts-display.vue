@@ -41,7 +41,7 @@
                   {{ post.formattedDate }}
                 </time>
 
-                <div class="flex flex-wrap gap-2">
+                <div class="wrap flex gap-2">
                   <span
                     v-for="keyword in post.uniqueKeywords"
                     :key="keyword"

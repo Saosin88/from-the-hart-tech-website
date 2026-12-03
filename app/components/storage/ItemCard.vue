@@ -4,7 +4,7 @@
     class="border border-neutral-200 dark:border-neutral-700 rounded-lg p-4 hover:bg-neutral-50 dark:hover:bg-neutral-800 cursor-pointer transition-colors"
   >
     <div class="flex items-start space-x-3">
-      <div class="flex-shrink-0">
+      <div class="shrink-0">
         <UIcon :name="getItemIcon()" :class="getItemIconColor()" class="w-8 h-8" />
       </div>
 
