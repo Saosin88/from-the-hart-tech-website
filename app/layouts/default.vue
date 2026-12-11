@@ -76,6 +76,7 @@
       </div>
     </footer>
     <AuthReAuthenticatingModal />
+    <StorageUploadProvider />
   </div>
 </template>
 
