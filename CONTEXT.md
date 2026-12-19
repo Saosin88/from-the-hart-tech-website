@@ -180,4 +180,4 @@ The mechanism that intercepts navigation to protected pages for **Anonymous** vi
 
 ## Flagged Ambiguities
 
-- **Identity view replaced `/user/profile` (resolved):** The `/identity/{id}` pages now serve the **Identity** view, backed by the **Identity** service. → See [TODO.md](../TODO.md#16-website--build-userprofile-into-identity-view) (marked done).
+- **Identity view replaced `/user/profile` (resolved):** The `/identity/{id}` pages now serve the **Identity** view, backed by the **Identity** service.

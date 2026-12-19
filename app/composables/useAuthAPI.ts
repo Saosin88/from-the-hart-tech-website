@@ -11,6 +11,8 @@ import type {
   AuthResult,
 } from '~/app/types/auth'
 
+import { correlatedFetch } from '../utils/fetch'
+
 export function useAuthAPI() {
   const config = useRuntimeConfig()
   const baseUrl = config.public.fromTheHartAPIBaseUrl
@@ -20,7 +22,7 @@ export function useAuthAPI() {
     options: RequestInit = {}
   ): Promise<AuthResult<T>> {
     try {
-      const response = await fetch(`${baseUrl}/${path}`, {
+      const response = await correlatedFetch(`${baseUrl}/${path}`, {
         method: 'GET',
         ...options,
       })

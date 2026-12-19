@@ -424,7 +424,7 @@ As a Principal, incorrect access or a backend error is reported correctly and sa
 
 ## 12. Constraints
 
-- **Stack:** Nuxt 3 + Vue 3 `<script setup lang="ts">`, Tailwind, Nuxt UI v4, `@nuxt/image`. No new deps (NFR-01).
+- **Stack:** Nuxt 4 + Vue 3 `<script setup lang="ts">`, Tailwind, Nuxt UI v4, `@nuxt/image`. No new deps (NFR-01).
 - **Deployment model:** hybrid SSG/SPA — `/storage/**` is client-rendered via the SPA fallback; `.output/public` from `npm run generate` is the only production artifact.
 - **Client-only auth state:** ID token in `localStorage` + the reactive `useAuthController` singleton; no SSR token/evaluation.
 - **No backend/gateway/auth/identity changes:** this spec is website-only.

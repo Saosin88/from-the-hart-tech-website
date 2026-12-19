@@ -1,4 +1,5 @@
 import type { Result } from '~/app/types/common'
+import { correlatedFetch } from '../utils/fetch'
 import type {
   BrowseData,
   BulkData,
@@ -27,7 +28,7 @@ export function useStorageAPI() {
     try {
       const idToken = authController.getIdToken()
 
-      const response = await fetch(`${baseUrl}/${path}`, {
+      const response = await correlatedFetch(`${baseUrl}/${path}`, {
         ...options,
         method: options.method ?? 'GET',
         headers: {

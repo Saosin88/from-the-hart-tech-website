@@ -2,14 +2,14 @@
 
 > **Hierarchy:** Service-specific rules for the website. Extends [master AGENTS.md](../AGENTS.md).
 > Rules here take precedence over both master and personal AGENTS.md.
-> **Stack:** Nuxt 3 + Vue 3 + S3/CloudFront. When reading the master AGENTS.md, Rust/TS/Terraform sections apply to other services.
+> **Stack:** Nuxt 4 + Vue 3 + S3/CloudFront. When reading the master AGENTS.md, Rust/TS/Terraform sections apply to other services.
 >
 > **Hybrid SSG/SPA — no runtime SSR.** `/`, `/about/**`, `/blog/**`, `/projects/**` are prerendered at build time; `/auth/**`, `/identity/**`, `/user/**`, `/storage/**` render client-side via the SPA fallback (CloudFront Function + `404.html`). `.output/public` (from `npm run generate`) is the only production artifact; `.output/server` (from `npm run build`) is never shipped and is not representative of production.
 > Domain glossary: [CONTEXT.md](./CONTEXT.md).
 
 ## Tech Stack
 
-- **Framework:** Nuxt 3 + Vue 3 Composition API (`<script setup lang="ts">`)
+- **Framework:** Nuxt 4 + Vue 3 Composition API (`<script setup lang="ts">`)
 - **Styling:** Tailwind CSS + Nuxt UI v4
 - **Content:** Nuxt Content v3 (Markdown in `content/blog/`)
 - **Images:** `@nuxt/image`

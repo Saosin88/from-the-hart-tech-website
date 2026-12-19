@@ -1,4 +1,5 @@
 import type { Repository, ProjectsHealthCheckResponse, ProjectsResult } from '~/app/types/projects'
+import { correlatedFetch } from '../utils/fetch'
 
 export function useProjectsAPI() {
   const config = useRuntimeConfig()
@@ -6,7 +7,7 @@ export function useProjectsAPI() {
 
   async function fetchAPI<T>(path: string, options: RequestInit = {}): Promise<ProjectsResult<T>> {
     try {
-      const response = await fetch(`${baseUrl}/${path}`, {
+      const response = await correlatedFetch(`${baseUrl}/${path}`, {
         method: 'GET',
         ...options,
       })

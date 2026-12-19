@@ -1,10 +1,10 @@
 # From The Hart Tech Website
 
-A personal technology website and blog built with Nuxt 3, showcasing projects, professional experience, and technical blog posts. This site is designed to be hosted on AWS using a serverless architecture with S3 and CloudFront.
+A personal technology website and blog built with Nuxt 4, showcasing projects, professional experience, and technical blog posts. This site is designed to be hosted on AWS using a serverless architecture with S3 and CloudFront.
 
 ![Status](https://img.shields.io/badge/Status-Live-success)
 ![Platform](https://img.shields.io/badge/Platform-AWS-orange)
-![Framework](https://img.shields.io/badge/Framework-Nuxt_3-green)
+![Framework](https://img.shields.io/badge/Framework-Nuxt_4-green)
 ![Deployment](https://img.shields.io/badge/Deployment-Serverless-blue)
 
 ![Website Screenshot](/public/logo/from-the-hart-social.png)
@@ -29,7 +29,7 @@ This website is part of the broader From The Hart multi-cloud architecture, inte
 
 ## 🛠️ Technology Stack
 
-- **Frontend**: Vue.js/Nuxt 3, TypeScript
+- **Frontend**: Vue.js/Nuxt 4, TypeScript
 - **Styling**: Tailwind CSS, Nuxt UI components
 - **Content**: Nuxt Content for markdown processing
 - **Images**: Nuxt Image for optimization
@@ -40,7 +40,7 @@ This website is part of the broader From The Hart multi-cloud architecture, inte
 
 ## 🧰 Prerequisites
 
-- Node.js (v18 or later)
+- Node.js (v22 or higher)
 - npm (v9 or later)
 - AWS CLI (for deployment)
 - Terraform (v1.7.x) (for infrastructure)
@@ -163,7 +163,7 @@ terraform apply
 
 ## 📁 Project Structure
 
-The project follows the standard Nuxt 3 directory structure with some customizations:
+The project follows the standard Nuxt 4 directory structure with some customizations:
 
 ```
 from-the-hart-tech-website/
