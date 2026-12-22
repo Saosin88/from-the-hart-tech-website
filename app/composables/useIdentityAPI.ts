@@ -1,4 +1,5 @@
 import type { IdentityRecord, UpdateIdentityRequest, IdentityResult } from '~/app/types/identity'
+import { correlatedFetch } from '../utils/fetch'
 
 export function useIdentityAPI() {
   const config = useRuntimeConfig()
@@ -12,7 +13,7 @@ export function useIdentityAPI() {
     try {
       const idToken = authController.getIdToken()
 
-      const response = await fetch(`${baseUrl}/${path}`, {
+      const response = await correlatedFetch(`${baseUrl}/${path}`, {
         ...options,
         method: options.method || 'GET',
         headers: {
